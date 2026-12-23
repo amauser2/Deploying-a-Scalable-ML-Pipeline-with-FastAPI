@@ -31,3 +31,5 @@ Working in a command line environment is recommended for ease of use with git an
 # Repository
 
 https://github.com/amauser2/Deploying-a-Scalable-ML-Pipeline-with-FastAPI
+
+The trained model is stored as `model/model.pkl.gz`. Run `python train_model.py` to retrain it.

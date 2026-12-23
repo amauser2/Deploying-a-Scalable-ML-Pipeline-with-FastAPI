@@ -31,7 +31,7 @@ class Data(BaseModel):
 
 model_dir = Path(__file__).resolve().parent / "model"
 encoder = load_model(model_dir / "encoder.pkl")
-model = load_model(model_dir / "model.pkl")
+model = load_model(model_dir / "model.pkl.gz")
 app = FastAPI()
 
 cat_features = [

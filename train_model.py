@@ -35,7 +35,7 @@ def main():
     model = train_model(X_train, y_train)
     model_dir = PROJECT_DIR / "model"
     model_dir.mkdir(exist_ok=True)
-    save_model(model, model_dir / "model.pkl")
+    save_model(model, model_dir / "model.pkl.gz")
     save_model(encoder, model_dir / "encoder.pkl")
     save_model(lb, model_dir / "lb.pkl")
 

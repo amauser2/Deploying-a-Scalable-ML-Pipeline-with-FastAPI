@@ -53,6 +53,10 @@ def test_train_inference_and_save(sample_data, tmp_path):
     save_model(model, path)
     loaded = load_model(path)
     assert np.array_equal(preds, inference(loaded, X))
+    path = tmp_path / "model.pkl.gz"
+    save_model(model, path)
+    loaded = load_model(path)
+    assert np.array_equal(preds, inference(loaded, X))
 
 
 def test_slice_metrics(sample_data):
