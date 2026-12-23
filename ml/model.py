@@ -1,3 +1,4 @@
+import gzip
 import pickle
 
 from sklearn.ensemble import RandomForestClassifier
@@ -28,13 +29,15 @@ def inference(model, X):
 
 def save_model(model, path):
     """Save a model or encoder to a pickle file."""
-    with open(path, "wb") as file:
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "wb") as file:
         pickle.dump(model, file)
 
 
 def load_model(path):
     """Load a model or encoder from a pickle file."""
-    with open(path, "rb") as file:
+    opener = gzip.open if str(path).endswith(".gz") else open
+    with opener(path, "rb") as file:
         return pickle.load(file)
 
 
